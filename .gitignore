@@ -1,0 +1,15 @@
+node_modules/
+**/node_modules/
+.env
+**/.env
+.env.*
+**/.env.*
+!**/.env.example
+backend/src/uploads/
+backend/uploads/**
+**/dist/
+**/build/
+frontend/dist/
+coverage/
+npm-debug.log*
+@@TNP Data Format  LNCTE CSE 2024-2028 Batch (Responses)@@.xlsx
