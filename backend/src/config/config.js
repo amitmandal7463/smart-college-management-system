@@ -1,5 +1,7 @@
 require('dotenv').config({ path: require('node:path').resolve(__dirname, '../../.env') })
 
+const sslEnabled = ['true', '1', 'yes'].includes((process.env.DB_ssl || '').toLowerCase())
+
 const common = {
   username: process.env.DB_USER,
   password: process.env.DB_PASSWORD !== undefined ? process.env.DB_PASSWORD : process.env.DB_PASS,
@@ -9,7 +11,10 @@ const common = {
   dialect: 'mysql',
   charset: 'utf8mb4',
   collate: 'utf8mb4_unicode_ci',
-  dialectOptions: { charset: 'utf8mb4' },
+  dialectOptions: {
+    charset: 'utf8mb4',
+    ...(sslEnabled ? { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true } } : {}),
+  },
   define: {
     charset: 'utf8mb4',
     collate: 'utf8mb4_unicode_ci',
