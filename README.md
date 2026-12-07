@@ -38,7 +38,7 @@ The backend environment variables are:
 | --- | --- |
 | `PORT` | Express listening port (default `5000`) |
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | MySQL-compatible database connection; use `smart_college_db` |
-| `DB_ssl` | Set to `true` to require validated TLS (including TLS 1.2+) for TiDB Cloud |
+| `DB_SSL` | Set to `true` to require validated TLS (including TLS 1.2+) for TiDB Cloud |
 | `JWT_SECRET`, `JWT_EXPIRES_IN` | Signing key and token lifetime |
 | `DEMO_PASSWORD` | Local-only password used by the demo seeder; never use or seed demo accounts in production |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Optional SMTP delivery configuration |
@@ -102,8 +102,8 @@ npm run build
 ## Render and Vercel deployment
 
 1. Push the repository to GitHub. Do not commit `.env` files; the checked-in `.env.example` files contain placeholders only.
-2. Create a Render Web Service with the root directory set to `backend`, build command `npm install`, and start command `npm start`. Set `PORT` (Render supplies this), database connection variables (`DB_HOST`, `DB_PORT`, `DB_NAME=smart_college_db`, `DB_USER`, `DB_PASSWORD`), `DB_ssl=true` for TiDB Cloud, a unique `JWT_SECRET`, and `CORS_ORIGIN` to the deployed Vercel origin. Set optional SMTP variables only when configured.
-3. Configure the Render service to connect to the TiDB Cloud `smart_college_db` database with `DB_ssl=true`; do not run the seeders against a production database containing real college data.
+2. Create a Render Web Service with the root directory set to `backend`, build command `npm install`, and start command `npm start`. Set `PORT` (Render supplies this), database connection variables (`DB_HOST`, `DB_PORT`, `DB_NAME=smart_college_db`, `DB_USER`, `DB_PASSWORD`), `DB_SSL=true` for TiDB Cloud, a unique `JWT_SECRET`, and `CORS_ORIGIN` to the deployed Vercel origin. Set optional SMTP variables only when configured.
+3. Configure the Render service to connect to the TiDB Cloud `smart_college_db` database with `DB_SSL=true`; do not run the seeders against a production database containing real college data.
 4. Create a Vercel project with the root directory set to `frontend`, build command `npm run build`, and output directory `dist`. Set `VITE_API_URL` to the Render API base URL ending in `/api`, then redeploy.
 5. `frontend/vercel.json` rewrites client-side routes to `index.html`. Verify the Render `/api/health` endpoint and reload a nested Vercel route after deployment.
 

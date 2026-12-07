@@ -1,6 +1,7 @@
 require('dotenv').config({ path: require('node:path').resolve(__dirname, '../../.env') })
 
-const sslEnabled = ['true', '1', 'yes'].includes((process.env.DB_ssl || '').toLowerCase())
+const sslSetting = process.env.DB_SSL !== undefined ? process.env.DB_SSL : process.env.DB_ssl
+const sslEnabled = ['true', '1', 'yes'].includes((sslSetting || '').toLowerCase())
 
 const common = {
   username: process.env.DB_USER,
